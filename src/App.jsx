@@ -3,7 +3,6 @@ import { VscChromeRestore, VscChromeMinimize, VscChromeClose } from "react-icons
 import { FaLinkedin } from "react-icons/fa";
 import { SiMonkeytype, SiGithub} from "react-icons/si";
 import { MdEmail } from "react-icons/md";
-import SmoothScroll from "./ui/SmoothScroll";
 
 
 
@@ -25,20 +24,8 @@ const scrollToSection = (id) => {
 function App() {
   return (
     <Router>
-      <SmoothScroll />
       {/* Navigation and routes live *inside* Router directly */}
       <div className="app">
-        {/* NAVIGATION BAR */}
-        {/* <nav>
-          <div className="nav-item-container">
-            <div className="nav-item"><a href="#home">HOME</a></div>
-            <div className="nav-item"><a href="#projects">PROJECTS</a></div>
-            <div className="nav-item"><a href="#experience">EXPERIENCE</a></div>
-            <div className="nav-item"><a href="#skills">SKILLS</a></div>
-            <div className="nav-item"><a href="#contact">CONTACT</a></div>
-            
-          </div>
-        </nav> */}
         {/* HOME PAGE */}
         <section className="home" id="home">
           <div className="background">
