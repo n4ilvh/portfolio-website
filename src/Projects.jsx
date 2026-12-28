@@ -14,17 +14,56 @@ import "./Projects.css";
 */
 const projects = [
   {
+    id: 6,
+    title: "Schedulo",
+    date: "12-2026",
+    kind: "Full-Stack Web Application",
+    role: "Designer & Full-Stack Developer",
+    tagline: "Your timetable, synced.",
+    desc: "Every semester, I found myself copying my classes into Google Calendar one by one. My university doesn't offer a calendar export, so I built Schedulo to turn a single timetable screenshot into a semester's worth of events.",
+    highlights: [
+      "Used Gemini to read course codes, days, times and rooms from a screenshot.",
+      "Built a weekly editor so students can catch mistakes and add missing classes before exporting.",
+      "Made recurring events follow the semester dates and skip breaks like reading week.",
+      "Let students send classes straight to Google Calendar or download an .ics file.",
+    ],
+    tech: [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Node.js",
+      "Express.js",
+      "Gemini API",
+      "Google Calendar API",
+      "OAuth 2.0",
+      "Upstash Redis",
+      "Vercel",
+    ],
+    links: {
+      website: "https://tryschedulo.vercel.app/",
+      github: "https://github.com/n4ilvh/schedulo",
+    },
+    released: true,
+    images: [
+      "../screenshots/schedulo/1.png",
+      "../screenshots/schedulo/2.png",
+      "../screenshots/schedulo/3.png",
+      "../screenshots/schedulo/4.png",
+      "../screenshots/schedulo/5.png",
+    ],
+  },
+  {
     id: 5,
     title: "NSBE Carleton Website",
     date: "06-2026",
     kind: "Club website",
     role: "Designer & developer",
     tagline: "The official website for Carleton's National Society of Black Engineers",
-    desc: "As one of the Tech Coordinators for Carleton University's NSBE chapter, I took lead in designing and developing the chapter's website. Students can see upcoming events, look back at past ones, and learn about the organization.",
+    desc: "As one of the tech coordinators for NSBE Carleton, I led the design and development of our chapter's website. I wanted students who'd never been to an NSBE event to get a feel for the chapter and find something they'd like to attend.",
     highlights: [
-      "Designed the look and layout, then built the full site",
-      "Pages for upcoming events, past events, and the chapter itself",
-      "Responsive, so it works on phones and desktops",
+      "Designed the page layouts and built the site from the ground up.",
+      "Gave upcoming events and past events their own pages so students can see what's next or look back at what they missed.",
+      "Adapted the layouts for phones and larger screens.",
     ],
     tech: ["React", "JavaScript", "Three.js", "React Three Fiber", "Tailwind CSS", "Motion", "Leaflet"], // TODO: replace with your real stack
     links: {
@@ -51,11 +90,11 @@ const projects = [
     kind: "Personal website",
     role: "Solo project",
     tagline: "The site you're on right now. My project archive.",
-    desc: "Instead of a standard template, I wanted my portfolio to have its own personality. I experimented with many design styles until finding a suitable aesthetic. The site includes an animated background, computer windows and an earthy colour scheme.",
+    desc: "I tried a few different looks for this portfolio before landing on a retro desktop. I liked the idea of letting people open a window and poke around my projects, so I built the rest of the site around that interaction.",
     highlights: [
-      "Retro desktop interface with windows and interactive elements",
-      "Animated dithered background built with Three.js",
-      "Responsive layouts for desktop and mobile",
+      "Paired a clickable project list with a second window that shows the selected project.",
+      "Used Three.js to animate a dithered background in earthy colours.",
+      "Reworked the desktop layout for smaller screens so the windows are easy to use on a phone.",
     ],
     tech: ["React", "Vite", "Three.js", "Tailwind CSS"],
     links: {
@@ -77,11 +116,11 @@ const projects = [
     kind: "Chrome extension",
     role: "Solo project",
     tagline: "A browser extension that shows who doesn't follow you back on Instagram.",
-    desc: "Instagram doesn't make it easy to see who you follow that doesn't follow you back. This has been an annoyance of mine, so I created unfollowed.exe. This extension compares your followers and following lists and shows you the difference in one click. Unlike mobile apps, no login is required which complies with Instagram TOS.",
+    desc: "I got tired of switching between my Instagram followers and following lists to see who followed me back. I built unfollowed.exe so I could check right in Chrome without giving another app my Instagram login.",
     highlights: [
-      "Comparison runs directly in your browser, built with privacy in mind",
-      "Simple one-click experience",
-      "Published on the Chrome Web Store",
+      "Wrote the comparison logic in JavaScript so both lists stay in the browser.",
+      "Made it possible to see all the accounts that don't follow you back in one click.",
+      "Published the extension on the Chrome Web Store.",
     ],
     tech: ["JavaScript", "Chrome Extension", "HTML", "CSS"],
     links: {
@@ -100,11 +139,11 @@ const projects = [
     date: "12-2025",
     kind: "Course project",
     tagline: "A C program where ghost hunters and a ghost all act at the same time, inspired by the game Phasmophobia.",
-    desc: "My final project for COMP 2401 (systems programming). The program simulates a round of the game Phasmophobia with text and icons. Each hunter and the ghost runs as its own thread, so the program has to carefully coordinate who can read and change shared data at any moment.",
+    desc: "For my COMP 2401 final project, I built a text-based simulation of a round of Phasmophobia in C. The tricky part was keeping the game state consistent while the ghost and the hunters were all making moves at the same time.",
     highlights: [
-      "Multiple hunters and a ghost running concurrently",
-      "Synchronization so threads can safely share data",
-      "Hands-on practice with low-level systems programming",
+      "Ran the ghost and each hunter on separate threads so they could act independently.",
+      "Synchronised access to shared memory to prevent conflicting updates.",
+      "Used text and icons to make the action easy to follow as the simulation ran.",
     ],
     tech: ["C", "Multithreading", "Shared memory", "Synchronization"],
     links: {
@@ -124,11 +163,10 @@ const projects = [
     kind: "Hackathon project",
     role: "Frontend developer",
     tagline: "A hackathon app that uses face recognition to flag people who aren't on an approved list.",
-    desc: "Built with a team during a hackathon. The app recognizes faces and checks them against a whitelist. I designed and built the interface that shows the results as they happen.",
+    desc: "At a hackathon, my team built Opp Detector, an app that checks faces against a list of approved people. I was responsible for the frontend, where the challenge was making each result clear at a glance as new faces appeared.",
     highlights: [
-      "Designed and built the frontend",
-      "Shows detection results in real time",
-      "Focused on an accessible, easy-to-read interface",
+      "Designed and built the interface for the team's face recognition system.",
+      "Displayed results in real time so users could see whether the system found a match.",
     ],
     tech: ["Gadget", "OpenCV", "QNX", "Raspberry Pi", "Python", "Javascript"],
     links: {
