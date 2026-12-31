@@ -12,12 +12,24 @@ import "./Projects.css";
     { type: "youtube", id: "VIDEO_ID" }               -> a YouTube embed (the part after v= in the URL)
   They show in the order you list them.
 */
+const stupidIdeasUrl = ""; // Add the event URL here.
+
+function EventLink({ href, children }) {
+  if (!href) return children;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer"
+       style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+      {children}
+    </a>
+  );
+}
+
 const projects = [
   {
-    id: 6,
+    id: 9,
     title: "Schedulo",
     date: "12-2026",
-    kind: "Full-Stack Web Application",
+    kind: "Web Application",
     role: "Designer & Full-Stack Developer",
     tagline: "Your timetable, synced.",
     desc: "Every semester, I found myself copying my classes into Google Calendar one by one. My university doesn't offer a calendar export, so I built Schedulo to turn a single timetable screenshot into a semester's worth of events.",
@@ -52,6 +64,78 @@ const projects = [
       "../screenshots/schedulo/5.png",
     ],
   },
+    {
+    id: 8,
+    title: "DragonEndPOS",
+    date: "12-2026",
+    kind: "Course project",
+    role: "Developer",
+    tagline: "A café ordering system that takes an order from the customer’s screen to the pickup counter.",
+    desc: "For COMP 3004, my group built a café ordering system in C++ and Qt. I worked on sign-in and the cashier’s pickup screen. The tricky part was handling two cashiers looking at the same order. Once one of them hands it over, the other can’t record a second pickup, even if their screen still shows the order as ready.",
+    highlights: [
+      "Let customers and staff sign in with a username, loyalty number or staff ID.",
+      "Built the pickup screen so cashiers can match an order number to a customer and check the items before handing them over.",
+      "Used a single SQLite update to check the customer, order number and status before recording the pickup time. If another cashier got there first, the update leaves the order alone.",
+    ],
+    tech: ["C++", "Qt Widgets", "Qt SQL", "SQLite"],
+    links: {
+      github: "https://github.com/n4ilvh/COMP-3004-Project",
+    },
+    released: true,
+    images: [
+      "/screenshots/dragonendpos/dragonendpos1.png",
+      "/screenshots/dragonendpos/dragonendpos2.png",
+      "/screenshots/dragonendpos/dragonendpos3.png",
+      "/screenshots/dragonendpos/dragonendpos4.png",
+      "/screenshots/dragonendpos/dragonendpos5.png",
+    ],
+  },
+  {
+    id: 7,
+    title: "Gym Management System",
+    date: "12-2026",
+    kind: "Course project",
+    role: "Member features & database development",
+    tagline: "A gym management system with a database and functions.",
+    desc: "For COMP 3005, my team and I built a gym management system for members, trainers and staff. I worked on the member side, from signing up to booking a personal training session. The most interesting part was figuring out what could go wrong between someone seeing an open spot and actually booking it.",
+    highlights: [
+      "Built member registration, profile editing and a personal dashboard in Java.",
+      "Checked for overlapping bookings across members, trainers and rooms while still allowing back-to-back sessions.",
+      "Used PostgreSQL transactions and locks to recheck class capacity before confirming a booking.",
+    ],
+    tech: ["Java", "PostgreSQL", "JDBC", "SQL", "Maven", "OpenStack"],
+    links: {
+      github: "https://github.com/n4ilvh/COMP-3005-Project",
+    },
+    released: true,
+    images: [
+      { type: "youtube", id: "CyMP_LO1y-E" },
+    ],
+  },
+  {
+    id: 6,
+    title: "Wristcry",
+    date: "11-2026",
+    kind: "Hackathon Project",
+    role: "Frontend developer",
+    tagline: "A carpal tunnel awareness site.",
+    desc: <>At the <EventLink href={"https://www.stupideas.com/"}>Stupid Ideas Hackathon</EventLink>, we built a clicker game around a deliberately bad idea. To raise awareness about carpal tunnel, you have to repeat the same motion over and over. I worked on the little surprises that make it harder to keep going, including a music player that only lets you hit mute three times.</>,
+    highlights: [
+      "Made the click and reset buttons swap places after a random number of clicks.",
+      "Added a surprise switch from English to Chinese that reverses itself after a short delay.",
+      "Built a music player with Howler.js and added a fake crash sound to catch players off guard.",
+    ],
+    tech: ["React", "JavaScript", "Tailwind CSS", "Motion", "Howler.js", "Vite"],
+    links: {
+      website: "https://wristcry.vercel.app/",
+      github: "https://github.com/n4ilvh/wristcry",
+    },
+    released: true,
+    images: [
+      "../screenshots/wristcry/wristcry1.png"
+
+    ],
+  },
   {
     id: 5,
     title: "NSBE Carleton Website",
@@ -62,8 +146,8 @@ const projects = [
     desc: "As one of the tech coordinators for NSBE Carleton, I led the design and development of our chapter's website. I wanted students who'd never been to an NSBE event to get a feel for the chapter and find something they'd like to attend.",
     highlights: [
       "Designed the page layouts and built the site from the ground up.",
-      "Gave upcoming events and past events their own pages so students can see what's next or look back at what they missed.",
-      "Adapted the layouts for phones and larger screens.",
+      "Included animated Three.js elements for personality.",
+      "Ensured the events page is up to date.",
     ],
     tech: ["React", "JavaScript", "Three.js", "React Three Fiber", "Tailwind CSS", "Motion", "Leaflet"], // TODO: replace with your real stack
     links: {
@@ -90,11 +174,11 @@ const projects = [
     kind: "Personal website",
     role: "Solo project",
     tagline: "The site you're on right now. My project archive.",
-    desc: "I tried a few different looks for this portfolio before landing on a retro desktop. I liked the idea of letting people open a window and poke around my projects, so I built the rest of the site around that interaction.",
+    desc: "I expiremented with a few different looks for this portfolio before landing on a retro desktop. My site features computer windows, an earthy colour scheme and ASCII art.",
     highlights: [
-      "Paired a clickable project list with a second window that shows the selected project.",
+      "Utilized a computer window design to dislay personal projects.",
       "Used Three.js to animate a dithered background in earthy colours.",
-      "Reworked the desktop layout for smaller screens so the windows are easy to use on a phone.",
+      "Created animated ASCII art with Javascript and React.",
     ],
     tech: ["React", "Vite", "Three.js", "Tailwind CSS"],
     links: {
@@ -116,7 +200,7 @@ const projects = [
     kind: "Chrome extension",
     role: "Solo project",
     tagline: "A browser extension that shows who doesn't follow you back on Instagram.",
-    desc: "I got tired of switching between my Instagram followers and following lists to see who followed me back. I built unfollowed.exe so I could check right in Chrome without giving another app my Instagram login.",
+    desc: "Instagram doesn't notify you when one of your followers unfollows you, but keeps you as a follower. This has been a slight annoyance of mine, so I created unfollowed.exe",
     highlights: [
       "Wrote the comparison logic in JavaScript so both lists stay in the browser.",
       "Made it possible to see all the accounts that don't follow you back in one click.",
@@ -163,7 +247,7 @@ const projects = [
     kind: "Hackathon project",
     role: "Frontend developer",
     tagline: "A hackathon app that uses face recognition to flag people who aren't on an approved list.",
-    desc: "At a hackathon, my team built Opp Detector, an app that checks faces against a list of approved people. I was responsible for the frontend, where the challenge was making each result clear at a glance as new faces appeared.",
+    desc: <>At <EventLink href="https://cuhacking.ca/">cuHacking 6</EventLink>, my team built Opp Detector, an app that checks faces against a list of approved people. I was responsible for the frontend, where the challenge was making each result clear at a glance as new faces appeared.</>,
     highlights: [
       "Designed and built the interface for the team's face recognition system.",
       "Displayed results in real time so users could see whether the system found a match.",

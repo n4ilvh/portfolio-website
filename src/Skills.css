@@ -209,3 +209,46 @@
     transition: none;
   }
 }
+
+/* Contribution hover */
+.skills-calendar-scroll rect[data-date]:hover {
+  stroke: #203d2d;
+  stroke-width: 2px;
+  cursor: pointer;
+}
+
+.react-activity-calendar__tooltip[role="tooltip"][data-color-scheme="light"] {
+  background: #233f30;
+  color: #fff6e7;
+  border: 1px solid #142b20;
+  border-radius: 0;
+  padding: 6px 9px;
+  font: 12px/16px VCR, monospace;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skills-calendar-scroll rect[data-date] {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 130ms ease-out, stroke-width 130ms ease-out;
+  }
+  .skills-calendar-scroll rect[data-date]:hover {
+    transform: scale(1.1);
+  }
+  .react-activity-calendar__tooltip[role="tooltip"][data-color-scheme="light"] {
+    animation: contribution-arrive 140ms ease-out;
+  }
+}
+
+@keyframes contribution-arrive {
+  from { translate: 0 4px; }
+  to { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-activity-calendar__tooltip[role="tooltip"][data-color-scheme="light"] {
+    transition: none !important;
+  }
+}

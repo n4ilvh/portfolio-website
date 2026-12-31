@@ -10,6 +10,21 @@ const groups = [
   { name: "Backend & Databases", items: ["Node.js", "Express", "MongoDB"] },
   { name: "Tools & Workflow", items: ["Git", "GitHub", "VS Code", "Google Workspace"] },
 ];
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
+
+const tooltips = {
+  activity: {
+    withArrow: false,
+    hoverRestMs: 30,
+    transitionStyles: { duration: { open: 140, close: 70 } },
+    text: ({ date, count }) =>
+      `${count} contribution${count === 1 ? "" : "s"} on ${dateFormat.format(new Date(date))}`,
+  },
+};
+
 const githubUsername = "n4ilvh";
 const theme = {
   light: ["#6b896d", "#dac19f", "#c0a98d", "#b79a76", "#b39065"],
@@ -46,7 +61,7 @@ export default function Skills() {
           <WindowBar name="github_activity.exe" />
           <div className="skills-window-body">
             <div className="skills-github-heading"><h3>Contribution activity</h3><a href={`https://github.com/${githubUsername}`} target="_blank" rel="noopener noreferrer"><SiGithub aria-hidden="true" /> View GitHub <span aria-hidden="true">↗</span></a></div>
-            <div className="skills-calendar-scroll"><GitHubCalendar username={githubUsername} colorScheme="light" theme={theme} blockSize={11} blockMargin={4} fontSize={12} /></div>
+            <div className="skills-calendar-scroll"><GitHubCalendar username={githubUsername} colorScheme="light" theme={theme} blockSize={11} blockMargin={4} fontSize={12} tooltips={tooltips} /></div>
           </div>
         </div>
       </div>
